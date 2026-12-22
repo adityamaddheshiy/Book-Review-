@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg: 248 250 252;
+    --bg-soft: 241 245 249;
+    --fg: 15 23 42;
+    --muted: 71 85 105;
+    --card: 255 255 255;
+    --glass: 255 255 255;
+    --ring: 99 102 241;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --bg: 2 6 23;
+    --bg-soft: 15 23 42;
+    --fg: 226 232 240;
+    --muted: 148 163 184;
+    --card: 15 23 42;
+    --glass: 30 41 59;
+    --ring: 129 140 248;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-[rgb(var(--bg))] font-sans text-[rgb(var(--fg))] antialiased transition-colors duration-300;
+    background-image:
+      radial-gradient(circle at top left, rgba(96, 165, 250, 0.18), transparent 26%),
+      radial-gradient(circle at top right, rgba(129, 140, 248, 0.2), transparent 28%),
+      linear-gradient(180deg, rgba(var(--bg), 1), rgba(var(--bg-soft), 1));
+  }
+
+  * {
+    @apply border-slate-200 dark:border-slate-800;
+  }
+
+  ::selection {
+    @apply bg-brand-500/30 text-[rgb(var(--fg))];
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-4xl border border-white/20 bg-white/70 shadow-glass backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/55;
+  }
+
+  .section-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-blue-500 px-5 py-3 text-sm font-semibold text-white shadow-soft transition duration-200 hover:-translate-y-0.5 hover:shadow-glass focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-transparent;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-slate-200/70 bg-white/70 px-5 py-3 text-sm font-semibold text-slate-700 backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-white dark:border-white/10 dark:bg-slate-900/60 dark:text-slate-100 dark:hover:bg-slate-900;
+  }
+
+  .input-field {
+    @apply w-full rounded-full border border-white/20 bg-white/70 px-4 py-3 text-sm text-slate-900 shadow-soft outline-none backdrop-blur-xl transition placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-300 dark:border-white/10 dark:bg-slate-900/60 dark:text-white dark:placeholder:text-slate-500;
+  }
+
+  .card-grid {
+    @apply grid gap-5 sm:grid-cols-2 xl:grid-cols-3;
+  }
+
+  .auth-aside {
+    background:
+      radial-gradient(circle at 85% 15%, rgba(147, 197, 253, 0.34), transparent 30%),
+      linear-gradient(145deg, #2563eb, #4338ca 70%, #312e81);
+  }
+
+  .auth-card {
+    @apply rounded-[2rem];
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.line-clamp-2,
+.line-clamp-3,
+.line-clamp-4 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  -webkit-line-clamp: 2;
+}
+
+.line-clamp-3 {
+  -webkit-line-clamp: 3;
+}
+
+.line-clamp-4 {
+  -webkit-line-clamp: 4;
+}

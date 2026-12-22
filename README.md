@@ -1,4 +1,4 @@
-# Book-Review- or # Book Finder
+# Book Finder
 
 A polished, responsive book discovery and personal reading-library application built with React and Vite. Book Finder uses the Google Books API to search and display books, then lets users organize favorites, track reading progress, take notes, set goals, and review their library.
 
@@ -78,35 +78,33 @@ The application also supports Firebase Authentication and Firestore synchronizat
 | Database | Firebase Cloud Firestore |
 | Book metadata | Google Books API |
 | Fallback metadata | Open Library API |
-| Deployment | Vercel-compatible static configuration |
+| Deployment | GitHub Pages or Vercel |
 
 ## Project Structure
 
-The main application is located in `book-finder-app/`.
+The repository root is the Vite application.
 
 ```text
-Book-Finder-main/
-|-- README.md
-`-- book-finder-app/
-    |-- public/                 # Static public assets
-    |-- src/
-    |   |-- components/         # Reusable UI components
-    |   |-- constants/          # Routes, storage keys, and filter options
-    |   |-- context/            # App, authentication, and toast state
-    |   |-- hooks/              # Reusable React hooks
-    |   |-- pages/              # Route-level pages
-    |   |-- services/           # Google Books and Open Library requests
-    |   |-- styles/             # Global Tailwind and CSS styles
-    |   |-- utils/              # Storage and helper utilities
-    |   |-- App.jsx             # Main route and account guard
-    |   |-- firebase.js         # Firebase initialization
-    |   `-- main.jsx            # React entry point
-    |-- .env.example
-    |-- firestore.rules
-    |-- package.json
-    |-- tailwind.config.js
-    |-- vite.config.js
-    `-- vercel.json
+|-- .github/workflows/deploy.yml
+|-- public/                 # Static public assets and service worker
+|-- src/
+|   |-- components/         # Reusable UI components
+|   |-- constants/          # Routes, storage keys, and filter options
+|   |-- context/            # App, authentication, and toast state
+|   |-- hooks/              # Reusable React hooks
+|   |-- pages/              # Route-level pages
+|   |-- services/           # Google Books and Open Library requests
+|   |-- styles/             # Global Tailwind and CSS styles
+|   |-- utils/              # Storage and helper utilities
+|   |-- App.jsx             # Main route and account guard
+|   |-- firebase.js         # Firebase initialization
+|   `-- main.jsx            # React entry point
+|-- .env.example
+|-- firestore.rules
+|-- package.json
+|-- tailwind.config.js
+|-- vite.config.js
+`-- vercel.json
 ```
 
 ## Prerequisites
@@ -120,7 +118,6 @@ Book-Finder-main/
 ## Getting Started
 
 ```bash
-cd book-finder-app
 npm install
 cp .env.example .env.local
 npm run dev
@@ -132,7 +129,7 @@ The app can be explored before Firebase is configured. Add the Firebase values d
 
 ## Environment Configuration
 
-Create `book-finder-app/.env.local` using `.env.example` as a template:
+Create `.env.local` in the repository root using `.env.example` as a template:
 
 ```dotenv
 VITE_FIREBASE_API_KEY=
@@ -180,7 +177,7 @@ Phone verification uses an invisible reCAPTCHA container and may require a suppo
 
 1. Create a Firestore database.
 2. In the Firebase Console, open **Firestore Database > Rules**.
-3. Publish the rules from `book-finder-app/firestore.rules`.
+3. Publish the rules from `firestore.rules`.
 
 The included rules allow a user to read and write only their own `users/{uid}/appData` documents. Access additionally requires:
 
@@ -223,7 +220,7 @@ If a Google Books request fails or returns HTTP 429, the app attempts to serve a
 
 ## Available Scripts
 
-Run these commands inside `book-finder-app/`:
+Run these commands from the repository root:
 
 ```bash
 npm run dev
@@ -277,11 +274,23 @@ The app's JSON export covers the reading list only. Notes and other app sections
 
 ## Deployment
 
+### GitHub Pages
+
+The workflow at `.github/workflows/deploy.yml` builds the Vite app and deploys it to GitHub Pages on pushes to the `main` branch.
+
+1. In GitHub, open **Settings > Pages** and set the source to **GitHub Actions**.
+2. Push changes to `main`, or start **Deploy to GitHub Pages** from the **Actions** tab.
+3. Find the published URL under **Settings > Pages**.
+4. To enable Firebase authentication and cloud sync, add the `VITE_FIREBASE_*` configuration values as repository Actions variables in **Settings > Secrets and variables > Actions > Variables**. Add `VITE_GOOGLE_BOOKS_API_KEY` there if needed.
+5. Add the published `*.github.io` domain to Firebase Authentication's authorized domains.
+
+The workflow creates a `404.html` fallback for React Router routes. The Vite configuration automatically uses the repository subpath for project sites and the root path for `*.github.io` user or organization sites.
+
 ### Vercel
 
 The included `vercel.json` rewrites all routes to `index.html`, allowing React Router to handle client-side routes.
 
-1. Import `Book-Finder-main/book-finder-app` as a Vercel project.
+1. Import the repository as a Vercel project.
 2. Set the Firebase and optional Google Books environment variables in Vercel.
 3. Deploy the project.
 
@@ -292,7 +301,6 @@ The Firebase authorized-domain list must include the generated Vercel domain.
 Build the application:
 
 ```bash
-cd book-finder-app
 npm run build
 ```
 
@@ -304,7 +312,7 @@ The host must rewrite unknown routes to `/index.html` for React Router paths suc
 
 ### Firebase is not configured
 
-Make sure `.env.local` exists in `book-finder-app/`, contains all required Firebase values, and has been created under the `VITE_` prefix. Restart `npm run dev` after editing it.
+Make sure `.env.local` exists in the repository root, contains all required Firebase values, and uses the `VITE_` prefix. Restart `npm run dev` after editing it.
 
 ### Phone verification does not start
 
